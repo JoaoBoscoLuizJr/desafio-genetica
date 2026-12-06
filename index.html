@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jogo educativo de genética para estudantes de enfermagem.">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Desafio Genética | Enfermagem</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">🧬</span> DESAFIO <b>GENÉTICA</b></a>
+    <div class="top-stats">
+      <span>⭐ <b id="header-points">0</b> pontos</span>
+      <span>🔥 <b id="header-streak">0</b> sequência</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home-screen" class="screen active">
+      <div class="hero">
+        <div class="eyebrow">CENTRO DE TREINAMENTO • ENFERMAGEM</div>
+        <h1>Desvende os<br><span>mistérios da genética.</span></h1>
+        <p>Aprenda resolvendo desafios, investigando famílias e tomando decisões em casos clínicos.</p>
+        <div class="hero-actions">
+          <button class="btn primary" id="start-btn">Começar desafio <span>→</span></button>
+          <button class="btn secondary" id="review-home-btn">Revisar meus erros</button>
+        </div>
+        <div class="hero-note">🎯 Aprenda no seu ritmo. Cada erro é uma oportunidade de entender melhor.</div>
+      </div>
+
+      <div class="section-heading">
+        <div><div class="eyebrow">ESCOLHA SUA MISSÃO</div><h2>Modos de aprendizagem</h2></div>
+        <span class="muted">5 módulos</span>
+      </div>
+      <div class="module-grid">
+        <button class="module-card" data-mode="punnett">
+          <span class="module-icon purple">🧩</span><span class="module-tag">MÓDULO 01</span>
+          <strong>Quebra-cabeça genético</strong><small>Combine alelos e descubra os genótipos possíveis.</small><span class="card-arrow">Jogar →</span>
+        </button>
+        <button class="module-card" data-mode="pedigree">
+          <span class="module-icon pink">🌳</span><span class="module-tag">MÓDULO 02</span>
+          <strong>Investigação familiar</strong><small>Interprete heredogramas e padrões de herança.</small><span class="card-arrow">Jogar →</span>
+        </button>
+        <button class="module-card" data-mode="probability">
+          <span class="module-icon blue">🎲</span><span class="module-tag">MÓDULO 03</span>
+          <strong>Desafio da probabilidade</strong><small>Calcule as chances de transmissão genética.</small><span class="card-arrow">Jogar →</span>
+        </button>
+        <button class="module-card" data-mode="cytogenetics">
+          <span class="module-icon orange">🔬</span><span class="module-tag">MÓDULO 04</span>
+          <strong>Laboratório genético</strong><small>Reconheça alterações cromossômicas.</small><span class="card-arrow">Jogar →</span>
+        </button>
+        <button class="module-card" data-mode="clinical">
+          <span class="module-icon green">🩺</span><span class="module-tag">MÓDULO 05</span>
+          <strong>Casos clínicos</strong><small>Aplique os conhecimentos em situações práticas.</small><span class="card-arrow">Jogar →</span>
+        </button>
+      </div>
+      <div class="bottom-grid">
+        <div class="info-card"><span>🏆</span><div><b>Seu desempenho</b><p id="home-performance">Você ainda não respondeu questões.</p></div></div>
+        <button class="info-card review-card" id="review-card"><span>📚</span><div><b>Revisão inteligente</b><p>Volte às questões que você errou e tente novamente.</p></div><span class="card-arrow">→</span></button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen">
+      <button class="back-link" id="back-home">← Voltar ao início</button>
+      <div class="game-top">
+        <div><div class="eyebrow" id="game-module">MÓDULO</div><h2 id="game-title">Desafio</h2></div>
+        <div class="question-counter" id="question-counter">1 / 5</div>
+      </div>
+      <div class="progress-track"><div id="progress-fill"></div></div>
+      <div class="question-card">
+        <div class="question-meta"><span id="question-type">DESAFIO</span><span>⭐ <b id="game-points">0</b></span></div>
+        <h3 id="question-text"></h3>
+        <div id="question-visual" class="question-visual"></div>
+        <div id="answers" class="answers"></div>
+        <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+        <div class="game-actions">
+          <button class="btn hint-btn" id="hint-btn">💡 Preciso de uma dica</button>
+          <button class="btn primary" id="next-btn" disabled>Próxima questão →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="result-screen" class="screen">
+      <div class="result-card">
+        <div class="result-icon" id="result-icon">🏆</div>
+        <div class="eyebrow">MISSÃO CONCLUÍDA</div>
+        <h1 id="result-title">Muito bem!</h1>
+        <p id="result-message"></p>
+        <div class="result-stats">
+          <div><strong id="result-correct">0/5</strong><span>Acertos</span></div>
+          <div><strong id="result-score">0</strong><span>Pontos ganhos</span></div>
+          <div><strong id="result-percent">0%</strong><span>Desempenho</span></div>
+        </div>
+        <div class="result-actions">
+          <button class="btn primary" id="retry-btn">Tentar novamente</button>
+          <button class="btn secondary" id="result-home-btn">Voltar ao início</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="review-screen" class="screen">
+      <button class="back-link" id="review-back">← Voltar ao início</button>
+      <div class="eyebrow">SUA EVOLUÇÃO</div><h2>Revisão dos desafios</h2>
+      <p class="muted">Questões respondidas incorretamente ficam guardadas aqui durante esta sessão.</p>
+      <div id="review-list" class="review-list"></div>
+      <button class="btn primary" id="review-play-btn">Praticar questões erradas</button>
+    </section>
+  </main>
+  <footer>DESAFIO GENÉTICA <span>•</span> Aprender, praticar, cuidar.</footer>
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(error => console.error("Falha ao registrar o modo offline:", error));
+      });
+    }
+  </script>
+</body>
+</html>
